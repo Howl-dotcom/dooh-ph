@@ -1807,3 +1807,93 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 .popup__value { font-size: clamp(0.92rem, 4vw, 1.2rem); overflow-wrap: normal; white-space: nowrap; } .popup__row { padding-inline: 14px; }
 .popup { grid-template-columns: minmax(0, 1fr); justify-items: center; } .popup__card { box-sizing: border-box; } .popup__value { overflow: hidden; text-overflow: ellipsis; }
 .popup__row { flex-wrap: wrap; } .popup__row > div { flex: 1 1 auto; } .popup__value { overflow: visible; text-overflow: clip; }
+
+/* ---------- 19. Locations page refresh ---------- */
+.media-finder {
+  position: relative;
+  background:
+    radial-gradient(900px 480px at 8% 0%, rgba(47, 107, 255, 0.28), transparent 62%),
+    radial-gradient(760px 460px at 100% 18%, rgba(139, 75, 224, 0.24), transparent 60%),
+    #070916;
+  overflow: hidden;
+}
+.media-finder__title {
+  background: linear-gradient(100deg, #fff 30%, #b9c8ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  letter-spacing: -0.02em;
+}
+.media-finder__panel {
+  padding: clamp(14px, 1.6vw, 22px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.045);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+.finder-search { gap: 10px; }
+.finder-search input { border-radius: 999px; padding-left: 22px; }
+.finder-filter { border-radius: 999px; background: linear-gradient(120deg, var(--bar-blue), var(--bar-violet)); overflow: hidden; }
+.finder-filter select { padding-inline: 22px 40px; }
+.finder-list { padding-right: 6px; gap: 12px; scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, 0.28) transparent; }
+.finder-item {
+  padding: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.04);
+  transition: transform 0.35s var(--ease-out), background 0.25s, border-color 0.25s;
+}
+.finder-item:hover { background: rgba(255, 255, 255, 0.08); border-color: rgba(143, 170, 255, 0.5); }
+.finder-item__thumb { border-radius: 12px; }
+.finder-item__map {
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 999px;
+  background: #fff;
+  color: #0b0d1a;
+}
+.finder-item__map:hover { background: #f5e600; color: #0b0d1a; }
+.finder-map__canvas {
+  border-radius: 24px;
+  box-shadow: 0 30px 70px -28px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+.finder-map__toggle { border-radius: 999px; overflow: hidden; }
+
+.locations-content { max-width: 1240px; }
+.location-grid { gap: clamp(12px, 1.6vw, 20px); background: none; border: 0; }
+.location-card {
+  position: relative;
+  min-height: 160px;
+  border: 1px solid rgba(15, 20, 50, 0.08) !important;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 18px 40px -26px rgba(20, 30, 80, 0.35);
+  overflow: hidden;
+  transition: transform 0.35s var(--ease-out), box-shadow 0.35s var(--ease-out);
+}
+.location-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 6px;
+  background: linear-gradient(90deg, var(--bar-blue), var(--bar-violet));
+}
+.location-card:nth-child(4n + 1)::before { background: linear-gradient(90deg, #ff3b3b, #ff8a2b); }
+.location-card:nth-child(4n + 2)::before { background: linear-gradient(90deg, #ff8a2b, #f5e600); }
+.location-card:nth-child(4n + 3)::before { background: linear-gradient(90deg, #f5e600, #3ddc5c); }
+.location-card:nth-child(4n + 4)::before { background: linear-gradient(90deg, #3ddc5c, #2f6bff); }
+.location-card h3 { font-size: clamp(1.05rem, 1.7vw, 1.55rem); overflow-wrap: anywhere; }
+.location-card strong { font-size: clamp(1.1rem, 1.8vw, 1.5rem); }
+@media (hover: hover) {
+  .location-card:hover { transform: translateY(-6px); box-shadow: 0 28px 50px -24px rgba(47, 107, 255, 0.45); }
+}
+@media (max-width: 900px) { .location-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 420px) { .finder-item { padding: 10px; } .location-card { min-height: 130px; } }
+.finder-search { background: transparent; padding: 0; }
+.finder-search__field input { background: #fff; }
+.location-card h3 { font-size: clamp(0.88rem, 1.35vw, 1.3rem); overflow-wrap: normal; word-break: normal; letter-spacing: -0.01em; }
+@media (max-width: 900px) { .location-card h3 { font-size: clamp(0.9rem, 3.4vw, 1.3rem); } }
+.finder-search { border: 0; overflow: visible; }
+@media (max-width: 380px) { .location-card { padding: 16px 14px; } .location-card h3 { font-size: 0.78rem; } }
