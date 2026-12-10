@@ -1907,3 +1907,6 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 .media-finder__title { font-size: clamp(1.8rem, 4vw, 3.2rem); }
 .media-finder__panel { box-shadow: 0 0 0 1px rgba(143, 170, 255, 0.28), 0 30px 80px -30px rgba(47, 107, 255, 0.55); }
 .finder-map__canvas { box-shadow: 0 0 0 1px rgba(143, 170, 255, 0.4), 0 30px 80px -30px rgba(139, 75, 224, 0.6); }
+.finder-map { position: relative; }
+@media (min-width: 901px) { .finder-map { position: sticky; top: 96px; } }
+@media (max-width: 900px) { .finder-list { max-height: min(62vh, 480px); overscroll-behavior: auto; } }
