@@ -946,7 +946,7 @@ a:focus-visible, button:focus-visible, select:focus-visible {
 
 /* ---------- 12. Locations page ---------- */
 .locations-page {
-  overflow: hidden;
+  overflow-x: clip;
   background: var(--paper);
 }
 .locations-hero {
